@@ -1,0 +1,289 @@
+go victorydevice
+mesh space.mult=2
+# Define meshing
+x.mesh loc=0.000  spacing=0.1
+x.mesh loc=0.002  spacing=0.01
+x.mesh loc=0.003  spacing=0.01
+x.mesh loc=0.004  spacing=0.01
+x.mesh loc=0.005  spacing=0.01
+x.mesh loc=0.028  spacing=0.001
+x.mesh loc=0.038  spacing=0.001
+x.mesh loc=0.061  spacing=0.01
+x.mesh loc=0.062  spacing=0.01
+x.mesh loc=0.064  spacing=0.01
+x.mesh loc=0.066  spacing=0.1
+
+
+#
+y.mesh loc=0.000   spacing=0.01
+y.mesh loc=0.018  spacing=0.005
+y.mesh loc=0.021 spacing=0.001
+y.mesh loc=0.033   spacing=0.001
+y.mesh loc=0.036   spacing=0.001
+y.mesh loc=0.054  spacing=0.01
+
+
+#
+z.mesh loc=0.000   spacing=0.1
+z.mesh loc=0.010   spacing=0.01
+z.mesh loc=0.020   spacing=0.01
+z.mesh loc=0.024   spacing=0.01
+z.mesh loc=0.025  spacing=0.001
+z.mesh loc=0.032  spacing=0.001
+z.mesh loc=0.033   spacing=0.01
+z.mesh loc=0.036   spacing=0.01
+z.mesh loc=0.037  spacing=0.001
+z.mesh loc=0.044  spacing=0.001
+z.mesh loc=0.045   spacing=0.01
+z.mesh loc=0.049  spacing=0.01
+z.mesh loc=0.052  spacing=0.01
+z.mesh loc=0.055  spacing=0.1
+
+
+
+############## REGION #############
+region number=1 material=Air x.min=0.0 y.min=0 
+region number=2 material=silicon x.min=0.000 x.max=0.066 y.min=0.000 y.max=0.054 z.min=0.000  z.max=0.020
+
+########### DIELECTRIC ############
+region number=3 material=sio2 x.min=0.028 x.max=0.038 y.min=0.000 y.max=0.054 z.min=0.010 z.max=0.055
+
+
+######### SPACER ##################
+region number=4 user.material=si3n4 x.min=0.038 x.max=0.064 y.min=0.018 y.max=0.021 z.min=0.020 z.max=0.052
+region number=5 user.material=si3n4 x.min=0.038 x.max=0.064  y.min=0.033 y.max=0.036 z.min=0.020 z.max=0.052
+
+region number=6 user.material=si3n4 x.min=0.002 x.max=0.028 y.min=0.018 y.max=0.021 z.min=0.020 z.max=0.052
+region number=7 user.material=si3n4 x.min=0.002 x.max=0.028 y.min=0.033 y.max=0.036  z.min=0.020 z.max=0.052
+
+##for source1 for pfet
+#region number=8 material=silicon x.min=0.038 x.max=0.061 y.min=0.00 y.max=0.018 z.min=0.025 z.max=0.032
+##for for source2 for pfet
+#region number=9 material=silicon x.min=0.038 x.max=0.061 y.min=0.00 y.max=0.018 z.min=0.037 z.max=0.044
+##for drain1 of pfet
+#region number=10 material=silicon x.min=0.038 x.max=0.061 y.min=0.036 y.max=0.054 z.min=0.025 z.max=0.032
+##for drain2 of pfet
+#region number=11 material=silicon x.min=0.038 x.max=0.061 y.min=0.036 y.max=0.054 z.min=0.037 z.max=0.044
+
+
+#for source1 for nfet
+region number=12 material=silicon x.min=0.005 x.max=0.028 y.min=0.00 y.max=0.021 z.min=0.025 z.max=0.032
+#for source2 for nfet
+region number=13 material=silicon x.min=0.005 x.max=0.028 y.min=0.00 y.max=0.021 z.min=0.037 z.max=0.044
+#for drain1 of nfet
+region number=14 material=silicon x.min=0.005 x.max=0.033 y.min=0.033 y.max=0.054 z.min=0.025 z.max=0.032
+#for drain2 of nfet
+region number=15 material=silicon x.min=0.005 x.max=0.033 y.min=0.033 y.max=0.054 z.min=0.037 z.max=0.044
+
+
+
+
+
+
+
+
+
+#Channel1 for pfet
+region number=16 material=silicon x.min=0.038 x.max=0.061 y.min=0.021 y.max=0.033 z.min=0.025 z.max=0.032
+#Channel2 of pfet
+region number=17 material=silicon x.min=0.038 x.max=0.061 y.min=0.021 y.max=0.033 z.min=0.037 z.max=0.044
+
+
+#Channel1 for nfet
+region number=18 material=silicon x.min=0.005 x.max=0.028 y.min=0.021 y.max=0.033 z.min=0.025 z.max=0.032
+#Channel2 of nfet1
+region number=19 material=silicon x.min=0.005 x.max=0.028 y.min=0.021 y.max=0.033 z.min=0.037 z.max=0.044
+
+
+#Hfo2 in channel1 for pfet
+region number=20 user.material=Hfo2 x.min=0.038 x.max=0.061 y.min=0.021 y.max=0.033 z.min=0.024 z.max=0.025
+region number=21 user.material=Hfo2 x.min=0.038 x.max=0.061 y.min=0.021 y.max=0.033 z.min=0.032 z.max=0.033
+region number=22 user.material=Hfo2 x.min=0.061 x.max=0.062 y.min=0.021 y.max=0.033 z.min=0.024 z.max=0.033
+
+
+#Hfo2 in channel2 for pfet
+region number=23 user.material=Hfo2 x.min=0.038 x.max=0.061 y.min=0.021 y.max=0.033 z.min=0.036 z.max=0.037
+region number=24 user.material=Hfo2 x.min=0.038 x.max=0.061 y.min=0.021 y.max=0.033 z.min=0.044 z.max=0.045
+region number=25 user.material=Hfo2 x.min=0.061 x.max=0.062 y.min=0.021 y.max=0.033 z.min=0.036 z.max=0.045
+
+
+#Hfo2 in Channel1 for nfet
+region number=26 user.material=Hfo2 x.min=0.005 x.max=0.028 y.min=0.021 y.max=0.033 z.min=0.024 z.max=0.025
+region number=27 user.material=Hfo2 x.min=0.005 x.max=0.028 y.min=0.021 y.max=0.033 z.min=0.032 z.max=0.033
+region number=28 user.material=Hfo2 x.min=0.004 x.max=0.005 y.min=0.021 y.max=0.033 z.min=0.024 z.max=0.033
+
+
+#Hfo2 in channel2 for nfet
+region number=29 user.material=Hfo2 x.min=0.005 x.max=0.028 y.min=0.021 y.max=0.033 z.min=0.036 z.max=0.037
+region number=30 user.material=Hfo2 x.min=0.005 x.max=0.028 y.min=0.021 y.max=0.033 z.min=0.044 z.max=0.045
+region number=31 user.material=Hfo2 x.min=0.004 x.max=0.005 y.min=0.021 y.max=0.033 z.min=0.036 z.max=0.045
+
+
+
+#Electrode for pfet
+electrode name=gate x.min=0.038 x.max=0.062 y.min=0.021 y.max=0.033 z.min=0.020 z.max=0.024
+electrode name=gate x.min=0.038 x.max=0.062 y.min=0.021 y.max=0.033 z.min=0.033 z.max=0.036
+electrode name=gate x.min=0.038 x.max=0.062 y.min=0.021 y.max=0.034 z.min=0.045 z.max=0.048
+electrode name=gate x.min=0.062 x.max=0.064 y.min=0.021 y.max=0.033 Z.min=0.020 z.max=0.048
+
+
+#Electrode for nfet
+electrode name=gate x.min=0.004 x.max=0.028 y.min=0.021 y.max=0.033 z.min=0.020 z.max=0.024
+electrode name=gate x.min=0.004 x.max=0.028 y.min=0.021 y.max=0.033 z.min=0.033 z.max=0.036
+electrode name=gate x.min=0.004 x.max=0.028 y.min=0.021 y.max=0.034 z.min=0.045 z.max=0.048
+electrode name=gate x.min=0.002 x.max=0.004 y.min=0.021 y.max=0.033 Z.min=0.020 z.max=0.050
+
+
+
+#for source1 for pfet
+electrode name=source  x.min=0.038 x.max=0.061 y.min=0.00 y.max=0.018 z.min=0.030 z.max=0.033
+#for source2 for pfet
+electrode name=source  x.min=0.038 x.max=0.061 y.min=0.00 y.max=0.018 z.min=0.042 z.max=0.045
+
+#for drain1 of pfet
+electrode name=drain x.min=0.038 x.max=0.061 y.min=0.036 y.max=0.054 z.min=0.030 z.max=0.033
+#for drain2 of pfet
+electrode name=drain x.min=0.038 x.max=0.061 y.min=0.036 y.max=0.054 z.min=0.042 z.max=0.045
+
+
+
+#for source1 for nfet
+electrode name=source  x.min=0.005 x.max=0.028 y.min=0.00 y.max=0.018 z.min=0.020 z.max=0.025
+electrode name=source  x.min=0.005 x.max=0.028 y.min=0.00 y.max=0.018 z.min=0.032 z.max=0.037
+electrode name=source  x.min=0.005 x.max=0.028 y.min=0.00 y.max=0.018 z.min=0.044 z.max=0.048
+electrode name=source  x.min=0.002 x.max=0.005 y.min=0.00 y.max=0.018 z.min=0.020 z.max=0.048
+
+
+#for drain1 of nfet
+electrode name=drain  x.min=0.005 x.max=0.028 y.min=0.036 y.max=0.054 z.min=0.020 z.max=0.025
+electrode name=drain  x.min=0.005 x.max=0.028 y.min=0.036 y.max=0.054 z.min=0.032 z.max=0.037
+electrode name=drain  x.min=0.005 x.max=0.028 y.min=0.036 y.max=0.054 z.min=0.044 z.max=0.048
+electrode name=drain  x.min=0.002 x.max=0.005 y.min=0.036 y.max=0.054 z.min=0.020 z.max=0.048
+electrode name=substrate
+
+
+#pfet 
+contact name=gate workfunction=4.63 
+#contact name=drain 
+#contact name=source 
+#nfet
+
+contact name=gate workfunction=4.59
+contact name=source
+contact name=drain
+contact name=substrate
+
+
+
+
+#doping in source of <nfet>
+doping uniform n.type concentration=1e19 region=12,14,13,15
+# Channel Doping
+doping uniform n.type concentration=1e19 region=18,19
+
+#doping in source of <pfet>
+doping uniform p.type concentration=1e19 region=8,9,10,11
+# Channel Doping pfet
+doping uniform p.type concentration=1e19 region=16,17
+
+#solve init
+#save  outf=fs.str
+#tonyplot fs.str 
+#quit
+
+
+
+######---------------ID-vs-VDS(pfet)-------------##########
+models srh fermi cvt
+method newton trap maxtrap=8 autonr
+solve init
+
+# Fix gate voltage first (VERY IMPORTANT)
+solve vgate=-1.5
+
+# Small drain stepping for convergence
+solve vdrain=-0.05
+solve vdrain=-0.10
+
+log outf=pfet_idvds.log
+
+# Sweep drain voltage
+solve name=drain vdrain=-0.10 vstep=-0.02 vfinal=-1.0
+log off
+tonyplot pfet_idvds.log
+
+
+######---------------ID-vs-VDS(nfet)---------------#########
+models srh fermi bgn auger phumob cvt
+solve init
+
+# Fix gate voltage first
+solve vgate=1.0
+# Start log file
+log outf=nfet_idvds.log
+# Sweep drain voltage
+solve name=drain vdrain=0 vstep=0.05 vfinal=1.0
+
+log off
+tonyplot nfet_idvds.log
+
+
+####------------------ Id vs Vgs(nfet)---------------###########
+#models srh fermi bgn auger phumob cvt print
+##models qme
+#solve init
+## Apply drain bias
+#solve vdrain=0.5
+## Start logging
+#log outf=idvg.log
+## Sweep gate voltage (VERY IMPORTANT)
+#solve name=gate vgate=0 vstep=0.02 vfinal=1
+#log off
+#tonyplot -set log idvg.log
+
+
+###################------Id vs Vgs(pfet)------#####################
+#models srh fermi bgn auger phumob cvt
+#models bqp.n bqp.p
+#solve init
+#solve vdrain=-1.0 
+#log outf=pfet.log
+#solve name=gate vgate=0 vstep=-0.05 vfinal=-0.7
+#log off
+#tonyplot -set log pfet.log
+#extract init infile="idvg.log"
+#extract name="Vth" x.val from curve(v."gate", i."drain") where y.val=1e-7
+
+
+##########-----Cap VS gate voltage(nfet)-----################
+#models srh fermi bgn auger phumob cvt
+#solve init
+#solve vdrain=0.05
+#solve vsource=0
+#solve vsubstrate=0
+#output capacitance
+#log outf=cv_nfet.log
+#solve name=gate vgate=0 vstep=0.05 vfinal=2.0 ac freq=1e6
+#log off
+#tonyplot cv_nfet.log
+
+
+
+###################----Cap VS gate voltage(pfet)-----#################
+models srh fermi bgn auger phumob cvt
+method newton trap maxtrap=10 autonr
+solve init
+
+# Step 1: Small drain bias slowly
+solve vdrain=-0.05
+
+# Step 2: Small gate pre-bias for convergence
+solve vgate=-0.2
+
+# Step 3: Start AC log
+log outf=cv_pfet.log
+
+# Step 4: Small AC sweep first
+solve name=gate vgate=-0.2 vstep=-0.05 vfinal=-2.0 ac freq=1e6
+log off
+tonyplot cv_pfet.log
